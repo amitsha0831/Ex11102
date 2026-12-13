@@ -1,21 +1,21 @@
 package com.example.ex11102;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class ResultActivity extends AppCompatActivity implements AdapterView.OnItemClickListener, View.OnClickListener {
+public class ResultActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener, View.OnClickListener {
 
     TextView tV;
-    ListView lV;
+    Spinner spin;
     Button btnBack;
 
     int[] nums = new int[20];
@@ -27,7 +27,7 @@ public class ResultActivity extends AppCompatActivity implements AdapterView.OnI
         setContentView(R.layout.activity_result);
 
         tV = (TextView) findViewById(R.id.tV);
-        lV = (ListView) findViewById(R.id.lV);
+        spin = (Spinner) findViewById(R.id.spin);
         btnBack = (Button) findViewById(R.id.btnBack);
 
         Intent gi = getIntent();
@@ -47,13 +47,12 @@ public class ResultActivity extends AppCompatActivity implements AdapterView.OnI
             }
         }
 
-        lV.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-        lV.setOnItemClickListener(this);
+        spin.setOnItemSelectedListener(this);
         btnBack.setOnClickListener(this);
 
         ArrayAdapter<String> adp = new ArrayAdapter<String>(this,
                 androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, arr);
-        lV.setAdapter(adp);
+        spin.setAdapter(adp);
     }
 
     public String toBase(int num, int base) {
@@ -80,9 +79,8 @@ public class ResultActivity extends AppCompatActivity implements AdapterView.OnI
         return res;
     }
 
-    @SuppressLint("SetTextI18n")
     @Override
-    public void onItemClick(AdapterView<?> adapterView, View view, int pos, long rowid) {
+    public void onItemSelected(AdapterView<?> parent, View view, int pos, long rowid) {
         int n = nums[pos];
 
         String bin = toBase(n, 2);
@@ -107,6 +105,11 @@ public class ResultActivity extends AppCompatActivity implements AdapterView.OnI
                 "HEX: " + hex + "\n" +
                 "Type: " + type + "\n" +
                 "1s count: " + count);
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> parent) {
+        Log.i("ResultActivity", "Nothing selected");
     }
 
     @Override
