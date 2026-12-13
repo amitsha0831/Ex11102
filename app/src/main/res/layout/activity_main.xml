@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Number Base Calculator"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="26dp" />
+
+    <EditText
+        android:id="@+id/etStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="enter_starting_integer"
+        android:inputType="numberSigned"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etStep"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="enter_step_size"
+        android:inputType="numberSigned"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="select_display_base"
+        android:textSize="18sp"
+        android:layout_marginBottom="8dp" />
+
+    <RadioGroup
+        android:id="@+id/rgBase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
+
+        <RadioButton
+            android:id="@+id/rbDec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="decimal_dec"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rbBin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="binary_bin" />
+
+        <RadioButton
+            android:id="@+id/rbHex"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="hexadecimal_hex" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="show_sequence"
+        android:textSize="20sp" />
+
+</LinearLayout>
